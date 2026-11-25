@@ -32,10 +32,12 @@ class MenuItem(models.Model):
 
 class Order(models.Model):
     STATUS = [('received', 'Received'), ('preparing', 'Preparing'), ('ready', 'Ready'), ('collected', 'Collected')]
+    PAYMENT_STATUS = [('awaiting_payment', 'Awaiting payment'), ('submitted', 'Awaiting staff verification'), ('confirmed', 'Payment confirmed')]
     pickup_time = models.CharField(max_length=80, default='ASAP · about 15 min')
     customer_note = models.TextField(max_length=500, blank=True)
     add_ons = models.JSONField(default=list, blank=True)
     status = models.CharField(max_length=20, choices=STATUS, default='received')
+    payment_status = models.CharField(max_length=24, choices=PAYMENT_STATUS, default='awaiting_payment')
     total = models.DecimalField(max_digits=8, decimal_places=2, default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     preparation_started_at = models.DateTimeField(null=True, blank=True)

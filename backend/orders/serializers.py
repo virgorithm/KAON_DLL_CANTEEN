@@ -96,7 +96,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Order
-        fields = ['id', 'customer_username', 'pickup_time', 'status', 'total', 'created_at', 'preparation_started_at', 'preparation_duration_minutes', 'customer_note', 'add_ons', 'items']
+        fields = ['id', 'customer_username', 'pickup_time', 'status', 'payment_status', 'total', 'created_at', 'preparation_started_at', 'preparation_duration_minutes', 'customer_note', 'add_ons', 'items']
 
 class OrderReviewSerializer(serializers.ModelSerializer):
     order_number = serializers.IntegerField(source='order_id', read_only=True)

@@ -97,9 +97,17 @@ class AdminOrderDetail(APIView):
     def patch(self, request, pk):
         from django.shortcuts import get_object_or_404
         order = get_object_or_404(Order, pk=pk)
+        if 'payment_status' in request.data:
+            if request.data['payment_status'] != 'confirmed' or order.payment_status != 'submitted':
+                return Response({'detail': 'Only submitted payments can be confirmed by staff.'}, status=status.HTTP_400_BAD_REQUEST)
+            order.payment_status = 'confirmed'
+            order.save(update_fields=['payment_status'])
+            return Response(OrderSerializer(order).data)
         new_status = request.data.get('status')
         if new_status not in dict(Order.STATUS):
             return Response({'detail': 'Choose a valid order status.'}, status=status.HTTP_400_BAD_REQUEST)
+        if new_status in ('preparing', 'collected') and order.payment_status != 'confirmed':
+            return Response({'detail': 'Confirm payment before preparing or collecting this order.'}, status=status.HTTP_400_BAD_REQUEST)
         order.status = new_status
         update_fields = ['status']
         if new_status == 'preparing' and order.preparation_started_at is None:
@@ -132,6 +140,17 @@ class OrderCreate(APIView):
         serializer.is_valid(raise_exception=True)
         order = serializer.save(user=request.user)
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
+
+class OrderPaymentSubmission(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        from django.shortcuts import get_object_or_404
+        order = get_object_or_404(Order, pk=pk, user=request.user)
+        if order.payment_status == 'awaiting_payment':
+            order.payment_status = 'submitted'
+            order.save(update_fields=['payment_status'])
+        return Response(OrderSerializer(order).data)
 
 class Register(APIView):
     def post(self, request):
