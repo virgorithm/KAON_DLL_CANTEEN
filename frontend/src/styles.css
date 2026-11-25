@@ -85,6 +85,10 @@
 .password-wrap input{padding-right:43px}
 .password-wrap button{position:absolute;right:7px;top:50%;transform:translateY(-50%);height:30px;width:30px;border:0;background:transparent;color:#809088;display:grid;place-items:center}
 .auth-error{margin:0;font-size:11px;line-height:1.45;color:#923e32;background:#fff0e9;border-radius:9px;padding:10px 12px}
+.auth-toast{margin:0;padding:10px 12px;border-radius:10px;font-size:11px;line-height:1.45;box-shadow:0 8px 22px #183b3814;animation:authToastLife 3.2s ease both}
+.auth-toast-error{color:#923e32;background:#fff0e9;border:1px solid #f3d9cf}
+.auth-toast-success{color:#246b4f;background:#eaf6ed;border:1px solid #cde7d3}
+@keyframes authToastLife{0%{opacity:0;transform:translateY(7px) scale(.98)}8%,88%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.99)}}
 .auth-submit{justify-self:stretch;margin-top:5px;width:100%;height:47px;border:0;border-radius:12px;background:#075b59;color:#fff4d3;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .2s,transform .2s}
 .auth-submit:hover{background:#08716b;transform:translateY(-1px)}
 .auth-submit:disabled{opacity:.7;cursor:wait}
@@ -127,7 +131,7 @@
 @keyframes sloganArrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fieldArrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes decorFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,13px,0)}}
-@media(prefers-reduced-motion:reduce){.auth-content,.auth-decoration-one,.auth-decoration-two,.auth-logo-image,.auth-slogan,.auth-form>label,.auth-error{animation:none!important;transition:none!important}.auth-submit,.auth-switch button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.auth-content,.auth-decoration-one,.auth-decoration-two,.auth-logo-image,.auth-slogan,.auth-form>label,.auth-error,.auth-toast{animation:none!important;transition:none!important}.auth-submit,.auth-switch button{transition:none!important}}
 .saved-order-list{display:grid;gap:12px;padding-bottom:20px}
 .saved-order-card{background:#fff;border:1px solid #efeee8;border-radius:14px;padding:14px}
 .order-confirmation{display:flex;align-items:center;gap:11px;padding:13px 14px;margin:-2px 0 14px;border:1px solid #b9dfca;border-radius:12px;background:#eff9f1;color:#18734d}.order-confirmation>div{display:grid;gap:4px}.order-confirmation b{font-size:11px}.order-confirmation span{font-size:10px;color:#547a66}

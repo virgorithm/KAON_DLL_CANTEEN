@@ -75,6 +75,18 @@ function AuthPage({ onAuthenticated }) {
   const [success, setSuccess] = useState('')
   const isRegister = mode === 'register'
 
+  useEffect(() => {
+    if (!error) return
+    const timeout = window.setTimeout(() => setError(''), 3200)
+    return () => window.clearTimeout(timeout)
+  }, [error])
+
+  useEffect(() => {
+    if (!success) return
+    const timeout = window.setTimeout(() => setSuccess(''), 3200)
+    return () => window.clearTimeout(timeout)
+  }, [success])
+
   async function submit(event) {
     event.preventDefault()
     setError('')
@@ -109,11 +121,11 @@ function AuthPage({ onAuthenticated }) {
       <div className="auth-brand"><img className="auth-logo-image" src="/kaon-logo.png" alt="KAON Dalubcenian"/></div>
       <h1 className="auth-slogan">Kaon na! No more Pila-pila!</h1>
       <form className="auth-form" onSubmit={submit}>
+        {success && <p className="auth-toast auth-toast-success" role="status">{success}</p>}
+        {error && <p className="auth-toast auth-toast-error" role="alert">{error}</p>}
         <label>Username<input type="text" autoComplete="username" placeholder="Enter your username" value={username} onChange={e => setUsername(e.target.value)} minLength={isRegister ? 3 : undefined} maxLength={150} required/></label>
         <label>Password<span className="password-wrap"><input type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} placeholder="Enter your password" value={password} onChange={e => setPassword(e.target.value)} minLength={isRegister ? 8 : undefined} required/><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={15}/> : <Eye size={15}/>}</button></span></label>
         {isRegister && <label>Confirm Password<span className="password-wrap"><input type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="Enter your password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} minLength={8} required/><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={15}/> : <Eye size={15}/>}</button></span></label>}
-        {success && <p className="auth-success" role="status">{success}</p>}
-        {error && <p className="auth-error" role="alert">{error}</p>}
         <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'Please wait…' : isRegister ? 'Create account' : 'Log in'}<ArrowRight size={16}/></button>
       </form>
       <p className="auth-switch">{isRegister ? 'Already have an account?' : 'New to Kaon?'} <button onClick={() => { setMode(isRegister ? 'login' : 'register'); setError(''); setSuccess(''); setPassword(''); setConfirmPassword('') }}>{isRegister ? 'Log in' : 'Create an account'}</button></p>
