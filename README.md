@@ -1,5 +1,5 @@
 # 🍽️ KAON — DLL Canteen
-###<p align="center"> Canteen Pre-Ordering and Digital Menu System </p>
+<p align="center"> ### Canteen Pre-Ordering and Digital Menu System </p>
 
 <p align="center">
   <strong>A smarter and more convenient way to order food on campus.</strong>
