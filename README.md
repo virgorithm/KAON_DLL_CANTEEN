@@ -32,7 +32,6 @@ The system provides students with access to a digital menu and a convenient pre-
 
 ## 🚀 Installation and Setup
 
-### Prerequisites
 
 Make sure the following are installed:
 
