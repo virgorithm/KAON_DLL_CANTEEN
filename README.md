@@ -77,21 +77,7 @@ http://localhost:5173/
 
 Keep both servers running while using the application.
 
-## 📂 Project Structure
 
-```text
-KAON_DLL_CANTEEN/
-│
-├── frontend/
-│   └── Frontend application files
-│
-├── backend/
-│   ├── manage.py
-│   ├── requirements.txt
-│   └── Backend application files
-│
-└── README.md
-```
 
 ## 🎓 Project Information
 
