@@ -7,12 +7,6 @@
   Developed for Dalubhasaan ng Lungsod ng Lucena
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Project-Academic%20Project-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Platform-Web%20Application-green?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Status-Development-orange?style=for-the-badge" />
-</p>
-
 ---
 
 ## 📖 About the Project
@@ -44,14 +38,9 @@ Make sure the following are installed:
 - Node.js and npm
 - Git
 
-### 1. Clone the Repository
 
-```bash
-git clone https://github.com/virgorithm/KAON_DLL_CANTEEN.git
-cd KAON_DLL_CANTEEN
-```
 
-### 2. Set Up the Backend
+### 1. Set Up the Backend
 
 ```powershell
 cd backend
@@ -60,7 +49,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 3. Run Database Migrations
+### 2. Run Database Migrations
 
 ```bash
 python manage.py migrate
@@ -69,7 +58,7 @@ python manage.py runserver
 
 Backend URL: http://127.0.0.1:8000/
 
-### 4. Set Up the Frontend
+### 3. Set Up the Frontend
 
 Open another terminal in the project directory:
 
@@ -79,7 +68,7 @@ npm install
 npm run dev
 ```
 
-### 5. Access the Application
+### 4. Access the Application
 
 Open your browser and visit:
 
